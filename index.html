@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="light" lang="sv"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#d7e2ff",
+              "on-secondary": "#ffffff",
+              "on-surface": "#101b30",
+              "tertiary-container": "#002020",
+              "surface-tint": "#525f71",
+              "on-tertiary-fixed-variant": "#004f4f",
+              "surface-container-low": "#f1f3ff",
+              "surface-container": "#e8edff",
+              "on-primary-fixed-variant": "#3a4859",
+              "inverse-primary": "#bac8dc",
+              "secondary": "#7c5800",
+              "on-primary-fixed": "#0f1c2c",
+              "on-secondary-fixed-variant": "#5e4200",
+              "surface-container-high": "#e0e8ff",
+              "secondary-fixed": "#ffdea7",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed-dim": "#ffbb1e",
+              "on-tertiary-container": "#289291",
+              "on-tertiary": "#ffffff",
+              "tertiary-fixed-dim": "#76d6d5",
+              "surface-variant": "#d7e2ff",
+              "on-secondary-fixed": "#271900",
+              "surface": "#f9f9ff",
+              "on-error-container": "#93000a",
+              "on-surface-variant": "#44474c",
+              "tertiary": "#000000",
+              "primary": "#000000",
+              "error-container": "#ffdad6",
+              "tertiary-fixed": "#93f2f2",
+              "background": "#f9f9ff",
+              "on-primary-container": "#778598",
+              "error": "#ba1a1a",
+              "inverse-on-surface": "#edf0ff",
+              "primary-fixed-dim": "#bac8dc",
+              "on-secondary-container": "#6a4b00",
+              "outline-variant": "#c4c6cc",
+              "primary-container": "#0f1c2c",
+              "surface-bright": "#f9f9ff",
+              "primary-fixed": "#d6e4f9",
+              "surface-dim": "#cfdaf6",
+              "secondary-container": "#fcb812",
+              "outline": "#74777d",
+              "on-tertiary-fixed": "#002020",
+              "on-error": "#ffffff",
+              "inverse-surface": "#263046",
+              "on-primary": "#ffffff",
+              "on-background": "#101b30"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-chart-bar {
+            transition: height 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl text-slate-900 dark:text-slate-50 fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 w-full shadow-none">
+<div class="flex items-center gap-8">
+<span class="font-manrope font-black text-2xl text-slate-950 dark:text-white uppercase tracking-tighter">Sigtuna Taxi</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors font-semibold" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors font-semibold" href="#">Earnings</a>
+<a class="text-amber-500 dark:text-amber-400 font-bold active:scale-95 duration-200" href="#">Payouts</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors font-semibold" href="#">Profile</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-surface-container-high">
+<img alt="Driver Profile Avatar" class="w-full h-full object-cover" data-alt="professional headshot of a mature male taxi driver smiling warmly in soft daylight with a neutral urban background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPMREstLI4t76x2LZu2wTAHXxTy4IC76-gTuP9nMsa5Cca3eW2xoEivYOQiktG_Xdo_LFhURm-bvQV5wSKr1Vf4O-hKQTJYTKc-Mb2ZgveYno8rnDAhrdnRF8chMJrAyaJqVvjYhNcjSeVeWHlHlj-DGj0FzC7yINfk_XpIFcINKHxbfFD2BSo5M8y_MJAVA6k31t7hg3Vj_DF-BbSDIjT8D4HOCUMaAbeJ3elqmY9c5RKTxDlibuRBwjXY3eJEKhaNk-WVY-ACg5z"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-20 px-6 max-w-7xl mx-auto">
+<!-- Hero Summary Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<!-- Balance Card -->
+<div class="md:col-span-1 bg-secondary-container p-8 rounded-xl shadow-none flex flex-col justify-between relative overflow-hidden group">
+<div class="relative z-10">
+<p class="font-label text-on-secondary-container/80 text-xs font-bold uppercase tracking-[0.2em] mb-2">Saldo för utbetalning</p>
+<h2 class="text-4xl font-extrabold text-on-secondary-container tracking-tight">12.450,00 kr</h2>
+</div>
+<div class="mt-8 relative z-10">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+                        Begär extra utbetalning
+                    </button>
+</div>
+<!-- Abstract Decorative Element -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-secondary/10 rounded-full blur-3xl group-hover:bg-secondary/20 transition-all"></div>
+</div>
+<!-- Next Payout Card -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between shadow-sm border border-transparent">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="event_repeat">event_repeat</span>
+<p class="font-label text-on-surface-variant text-xs font-bold uppercase tracking-widest">Nästa utbetalning</p>
+</div>
+<h3 class="text-2xl font-bold text-on-surface">24 Maj, 2024</h3>
+<p class="text-on-surface-variant text-sm mt-1">Om precis <span class="text-secondary font-bold text-lg">4 dagar</span></p>
+</div>
+<div class="mt-6 flex items-center gap-3 bg-surface-container-low p-4 rounded-full">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<span class="text-xs font-semibold text-on-surface">Automatisk överföring aktiverad</span>
+</div>
+</div>
+<!-- Weekly Summary Card -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between shadow-sm border border-transparent">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="query_stats">query_stats</span>
+<p class="font-label text-on-surface-variant text-xs font-bold uppercase tracking-widest">Intjänat denna vecka</p>
+</div>
+<h3 class="text-2xl font-bold text-on-surface">8.240,00 kr</h3>
+<div class="flex items-center gap-1 text-green-600 mt-1">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span class="text-xs font-bold">+12.4% mot förra veckan</span>
+</div>
+</div>
+<div class="mt-6 flex justify-between items-end gap-1">
+<div class="h-8 w-full bg-surface-container-high rounded-t-sm"></div>
+<div class="h-12 w-full bg-surface-container-high rounded-t-sm"></div>
+<div class="h-16 w-full bg-surface-container-high rounded-t-sm"></div>
+<div class="h-20 w-full bg-secondary-container rounded-t-sm"></div>
+<div class="h-14 w-full bg-surface-container-high rounded-t-sm"></div>
+<div class="h-6 w-full bg-surface-container-high rounded-t-sm"></div>
+<div class="h-10 w-full bg-surface-container-high rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- Charts and History Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Daily Earnings Chart -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="text-xl font-bold text-on-surface tracking-tight">Dagliga Intäkter</h2>
+<p class="text-on-surface-variant text-sm">Nuvarande period: 13 Maj - 19 Maj</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 text-xs font-bold bg-surface-container-low text-on-surface rounded-full hover:bg-surface-container-high transition-colors">Vecka</button>
+<button class="px-4 py-2 text-xs font-bold text-on-surface-variant hover:text-on-surface transition-colors">Månad</button>
+</div>
+</div>
+<div class="flex items-end justify-between h-64 gap-4 px-4 border-b border-surface-container-low">
+<!-- Mon -->
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-surface-container-low rounded-t-full h-[40%] transition-all hover:bg-secondary-container"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Mån</span>
+</div>
+<!-- Tue -->
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-surface-container-low rounded-t-full h-[65%] transition-all hover:bg-secondary-container"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Tis</span>
+</div>
+<!-- Wed -->
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-surface-container-low rounded-t-full h-[55%] transition-all hover:bg-secondary-container"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Ons</span>
+</div>
+<!-- Thu -->
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-secondary rounded-t-full h-[90%] relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">1.840kr</div>
+</div>
+<span class="text-[10px] font-bold text-on-surface uppercase">Tor</span>
+</div>
+<!-- Fri -->
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-surface-container-low rounded-t-full h-[80%] transition-all hover:bg-secondary-container"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Fre</span>
+</div>
+<!-- Sat -->
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-surface-container-low rounded-t-full h-[30%] transition-all hover:bg-secondary-container"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Lör</span>
+</div>
+<!-- Sun -->
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-surface-container-low rounded-t-full h-[45%] transition-all hover:bg-secondary-container"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Sön</span>
+</div>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-primary p-8 rounded-xl text-on-primary">
+<h3 class="text-lg font-bold mb-4">Behöver du hjälp?</h3>
+<p class="text-on-primary/70 text-sm mb-6 leading-relaxed">Har du frågor gällande dina utbetalningar eller saknade transaktioner?</p>
+<div class="flex flex-col gap-3">
+<button class="w-full py-4 px-6 bg-secondary-container text-on-secondary-container rounded-xl font-bold text-sm flex items-center justify-between group active:scale-95 transition-all">
+                            Visa detaljerade intäkter
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full py-4 px-6 bg-white/10 hover:bg-white/20 text-white rounded-xl font-bold text-sm flex items-center justify-between group active:scale-95 transition-all">
+                            Kontakta support
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="support_agent">support_agent</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 bg-surface-container-lowest rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="verified_user">verified_user</span>
+</div>
+<p class="text-sm font-bold">Verifierat bankkonto</p>
+</div>
+<p class="text-xs text-on-surface-variant mb-4">Swedbank •••• 4921</p>
+<button class="text-xs font-bold text-secondary uppercase tracking-widest hover:underline">Hantera bankdetaljer</button>
+</div>
+</div>
+<!-- Payout History -->
+<div class="lg:col-span-12 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-8 border-b border-surface-container-low flex justify-between items-center">
+<h2 class="text-xl font-bold text-on-surface">Historik för utbetalningar</h2>
+<div class="flex items-center gap-4">
+<div class="relative">
+<input class="bg-surface-container-low border-none rounded-full px-10 py-2 text-sm focus:ring-2 focus:ring-secondary-container w-64" placeholder="Sök utbetalning..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2 text-on-surface-variant text-lg" data-icon="search">search</span>
+</div>
+<button class="p-2 bg-surface-container-low rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low/50 text-on-surface-variant font-label text-[10px] uppercase tracking-[0.2em]">
+<th class="px-8 py-4 font-bold">Datum &amp; ID</th>
+<th class="px-8 py-4 font-bold">Beskrivning</th>
+<th class="px-8 py-4 font-bold">Belopp</th>
+<th class="px-8 py-4 font-bold">Status</th>
+<th class="px-8 py-4 font-bold">Kvitto</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<p class="text-sm font-bold text-on-surface">17 Maj, 2024</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">ID: SIG-92834-XP</p>
+</td>
+<td class="px-8 py-6">
+<p class="text-sm font-medium">Veckoutbetalning (V19)</p>
+</td>
+<td class="px-8 py-6 text-sm font-bold">9.450,00 kr</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase tracking-wider">
+                                        Behandlad
+                                    </span>
+</td>
+<td class="px-8 py-6">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<p class="text-sm font-bold text-on-surface">10 Maj, 2024</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">ID: SIG-92110-XP</p>
+</td>
+<td class="px-8 py-6">
+<p class="text-sm font-medium">Veckoutbetalning (V18)</p>
+</td>
+<td class="px-8 py-6 text-sm font-bold">11.200,50 kr</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase tracking-wider">
+                                        Behandlad
+                                    </span>
+</td>
+<td class="px-8 py-6">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<p class="text-sm font-bold text-on-surface">03 Maj, 2024</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">ID: SIG-91542-XP</p>
+</td>
+<td class="px-8 py-6">
+<p class="text-sm font-medium">Expressutbetalning</p>
+</td>
+<td class="px-8 py-6 text-sm font-bold">2.500,00 kr</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">
+                                        Väntande
+                                    </span>
+</td>
+<td class="px-8 py-6">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="hourglass_empty">hourglass_empty</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 bg-surface-container-low/20 flex justify-center">
+<button class="text-sm font-bold text-secondary flex items-center gap-1 hover:gap-2 transition-all">
+                        Visa äldre utbetalningar
+                        <span class="material-symbols-outlined text-lg" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile only fallback - Hidden on Desktop per logic) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl shadow-[0_-8px_32px_rgba(16,27,48,0.06)] z-50 rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-6 py-2 transition-all hover:text-slate-900" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-inter text-[10px] font-semibold tracking-wide uppercase">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-6 py-2 transition-all hover:text-slate-900" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-inter text-[10px] font-semibold tracking-wide uppercase">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 rounded-xl px-6 py-2 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-inter text-[10px] font-semibold tracking-wide uppercase">Payouts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-6 py-2 transition-all hover:text-slate-900" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-inter text-[10px] font-semibold tracking-wide uppercase">Profile</span>
+</a>
+</nav>
+</body></html>
