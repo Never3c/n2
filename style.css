@@ -1,0 +1,147 @@
+/* Global Smoothness */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ========================
+   CARDS (used everywhere)
+======================== */
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* ========================
+   BUTTONS
+======================== */
+button {
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* ========================
+   NAVIGATION
+======================== */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: #fcb812;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ========================
+   MOBILE NAV ACTIVE
+======================== */
+.nav-active {
+  color: #fcb812 !important;
+  transform: scale(1.05);
+}
+
+/* ========================
+   PROGRESS BARS
+======================== */
+.progress-bar {
+  transition: width 1s ease-in-out;
+}
+
+/* ========================
+   CHART BARS (Page 2)
+======================== */
+.chart-bar {
+  transition: all 0.3s ease;
+}
+
+.chart-bar:hover {
+  background: #fcb812 !important;
+  transform: scaleY(1.05);
+}
+
+/* ========================
+   TABLE
+======================== */
+tbody tr {
+  transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+/* ========================
+   FADE-IN ANIMATION
+======================== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================
+   GLASS EFFECT ENHANCED
+======================== */
+.glass-effect {
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+}
+
+/* ========================
+   IMAGE HOVER (Campaigns)
+======================== */
+img {
+  transition: transform 0.5s ease;
+}
+
+/* ========================
+   SEARCH INPUT FOCUS
+======================== */
+input:focus {
+  outline: none;
+  transform: scale(1.02);
+}
+
+/* ========================
+   PULSE DOT (status)
+======================== */
+.pulse {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
